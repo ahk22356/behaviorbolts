@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — BehaviorBolts{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>{{ title }}</h1>
+</div>
+
+<div class="card">
+    <form method="POST">
+        {{ form.hidden_tag() }}
+
+        <h2>Assignment</h2>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>{{ form.supervisor_id.label.text }}</label>
+                {{ form.supervisor_id(class="form-control") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.rbt_id.label.text }}</label>
+                {{ form.rbt_id(class="form-control") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.client_id.label.text }}</label>
+                {{ form.client_id(class="form-control") }}
+            </div>
+        </div>
+
+        <h2>Plan Period</h2>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>{{ form.plan_period_start.label.text }}</label>
+                {{ form.plan_period_start(class="form-control", type="date") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.plan_period_end.label.text }}</label>
+                {{ form.plan_period_end(class="form-control", type="date") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.supervision_frequency.label.text }}</label>
+                {{ form.supervision_frequency(class="form-control") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.min_supervision_percent.label.text }}</label>
+                {{ form.min_supervision_percent(class="form-control", type="number", step="0.5") }}
+            </div>
+        </div>
+
+        <h2>Goals & Methods</h2>
+        <div class="form-group">
+            <label>{{ form.goals.label.text }}</label>
+            {{ form.goals(class="form-control", rows="4") }}
+        </div>
+        <div class="form-group">
+            <label>{{ form.methods.label.text }}</label>
+            {{ form.methods(class="form-control", rows="3") }}
+        </div>
+
+        <h2>Signatures</h2>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>{{ form.supervisor_signature.label.text }}</label>
+                {{ form.supervisor_signature(class="form-control", placeholder="Type full name to sign") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.supervisor_signed_date.label.text }}</label>
+                {{ form.supervisor_signed_date(class="form-control", type="date") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.rbt_signature.label.text }}</label>
+                {{ form.rbt_signature(class="form-control", placeholder="Type full name to sign") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.rbt_signed_date.label.text }}</label>
+                {{ form.rbt_signed_date(class="form-control", type="date") }}
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Plan</button>
+        <a href="{{ url_for('main.supervision_plan_list') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Supervision Sessions — BehaviorBolts{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Supervision Sessions</h1>
+    <a href="{{ url_for('main.supervision_session_new') }}" class="btn btn-primary">Log Session</a>
+</div>
+
+<div class="card">
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Supervisor</th>
+                    <th>RBT</th>
+                    <th>Client</th>
+                    <th>Type</th>
+                    <th>Duration</th>
+                    <th>Setting</th>
+                    <th>CPT</th>
+                    <th>Signed</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in sessions %}
+                <tr>
+                    <td>{{ s.session_date }}</td>
+                    <td>{{ s.plan.supervisor.full_name() }}</td>
+                    <td>{{ s.plan.rbt.full_name() }}</td>
+                    <td>{{ s.plan.client.full_name() }}</td>
+                    <td>{{ s.supervision_type }}</td>
+                    <td>{{ s.duration_minutes }} min</td>
+                    <td>{{ s.observation_setting }}</td>
+                    <td>{{ s.service_code }}</td>
+                    <td>
+                        {% if s.supervisor_signature and s.rbt_signature %}
+                        <span class="badge badge-low">Yes</span>
+                        {% else %}
+                        <span class="badge badge-high">No</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

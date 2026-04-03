@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — BehaviorBolts{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>{{ title }}</h1>
+</div>
+
+<div class="card">
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="form-grid">
+            <div class="form-group">
+                <label>{{ form.first_name.label.text }}</label>
+                {{ form.first_name(class="form-control") }}
+                {% for error in form.first_name.errors %}<div class="form-errors">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="form-group">
+                <label>{{ form.last_name.label.text }}</label>
+                {{ form.last_name(class="form-control") }}
+                {% for error in form.last_name.errors %}<div class="form-errors">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="form-group">
+                <label>{{ form.credential.label.text }}</label>
+                {{ form.credential(class="form-control") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.credential_number.label.text }}</label>
+                {{ form.credential_number(class="form-control") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.credential_expiry.label.text }}</label>
+                {{ form.credential_expiry(class="form-control", type="date") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.email.label.text }}</label>
+                {{ form.email(class="form-control", type="email") }}
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a href="{{ url_for('main.staff_list') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

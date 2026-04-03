@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Clients — BehaviorBolts{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Clients</h1>
+    <a href="{{ url_for('main.client_new') }}" class="btn btn-primary">Add Client</a>
+</div>
+
+<div class="card">
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>DOB</th>
+                    <th>Insurance ID</th>
+                    <th>Diagnosis</th>
+                    <th>Auth #</th>
+                    <th>Auth Hours/Wk</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in clients %}
+                <tr>
+                    <td>{{ c.full_name() }}</td>
+                    <td>{{ c.date_of_birth }}</td>
+                    <td>{{ c.insurance_id or '—' }}</td>
+                    <td>{{ c.diagnosis_codes or '—' }}</td>
+                    <td>{{ c.authorization_number or '—' }}</td>
+                    <td>{{ c.authorized_hours_per_week or '—' }}</td>
+                    <td><a href="{{ url_for('main.client_edit', client_id=c.id) }}" class="btn btn-secondary btn-sm">Edit</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

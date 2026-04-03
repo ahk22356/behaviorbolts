@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Client Training Sessions — BehaviorBolts{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Client Training Sessions</h1>
+    <a href="{{ url_for('main.client_training_new') }}" class="btn btn-primary">Log Session</a>
+</div>
+
+<div class="card">
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Client</th>
+                    <th>Provider</th>
+                    <th>Duration</th>
+                    <th>CPT</th>
+                    <th>Units</th>
+                    <th>Setting</th>
+                    <th>Progress</th>
+                    <th>Signed</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in sessions %}
+                <tr>
+                    <td>{{ s.session_date }}</td>
+                    <td>{{ s.client.full_name() }}</td>
+                    <td>{{ s.provider.full_name() }}</td>
+                    <td>{{ s.duration_minutes }} min</td>
+                    <td>{{ s.service_code }}</td>
+                    <td>{{ s.units_billed }}</td>
+                    <td>{{ s.place_of_service }}</td>
+                    <td><span class="badge badge-active">{{ s.progress_toward_goals }}</span></td>
+                    <td>
+                        {% if s.provider_signature %}
+                        <span class="badge badge-low">Yes</span>
+                        {% else %}
+                        <span class="badge badge-high">No</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

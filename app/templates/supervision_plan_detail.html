@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}Supervision Plan Detail — BehaviorBolts{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Supervision Plan</h1>
+    <a href="{{ url_for('main.supervision_session_new') }}" class="btn btn-primary">Log Session</a>
+</div>
+
+<div class="card">
+    <h2>Plan Details</h2>
+    <div class="detail-grid">
+        <div class="detail-item">
+            <label>Supervisor</label>
+            <p>{{ plan.supervisor.full_name() }} ({{ plan.supervisor.credential }})</p>
+        </div>
+        <div class="detail-item">
+            <label>RBT</label>
+            <p>{{ plan.rbt.full_name() }}</p>
+        </div>
+        <div class="detail-item">
+            <label>Client</label>
+            <p>{{ plan.client.full_name() }}</p>
+        </div>
+        <div class="detail-item">
+            <label>Period</label>
+            <p>{{ plan.plan_period_start }} to {{ plan.plan_period_end }}</p>
+        </div>
+        <div class="detail-item">
+            <label>Frequency</label>
+            <p>{{ plan.supervision_frequency }}</p>
+        </div>
+        <div class="detail-item">
+            <label>Minimum Supervision %</label>
+            <p>{{ plan.min_supervision_percent }}%</p>
+        </div>
+        <div class="detail-item">
+            <label>Status</label>
+            <p><span class="badge badge-{{ 'active' if plan.status == 'active' else 'expired' }}">{{ plan.status }}</span></p>
+        </div>
+    </div>
+    <div style="margin-top: 1rem;">
+        <div class="detail-item"><label>Goals</label><p>{{ plan.goals }}</p></div>
+        <div class="detail-item" style="margin-top: 0.75rem;"><label>Methods</label><p>{{ plan.methods }}</p></div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Supervision Compliance</h2>
+    <div class="detail-grid">
+        <div class="detail-item">
+            <label>Total Supervision Minutes</label>
+            <p>{{ total_sup_mins }}</p>
+        </div>
+        <div class="detail-item">
+            <label>Current Supervision %</label>
+            <p>
+                {% if sup_pct is not none %}
+                    <span class="badge {% if sup_pct >= plan.min_supervision_percent %}badge-low{% else %}badge-high{% endif %}">
+                        {{ '%.1f' % sup_pct }}%
+                    </span>
+                {% else %}
+                    No data yet
+                {% endif %}
+            </p>
+        </div>
+        <div class="detail-item">
+            <label>Sessions Logged</label>
+            <p>{{ sessions|length }}</p>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Signatures</h2>
+    <div class="detail-grid">
+        <div class="detail-item">
+            <label>Supervisor Signature</label>
+            <p>{{ plan.supervisor_signature or 'NOT SIGNED' }} {% if plan.supervisor_signed_date %}({{ plan.supervisor_signed_date }}){% endif %}</p>
+        </div>
+        <div class="detail-item">
+            <label>RBT Signature</label>
+            <p>{{ plan.rbt_signature or 'NOT SIGNED' }} {% if plan.rbt_signed_date %}({{ plan.rbt_signed_date }}){% endif %}</p>
+        </div>
+    </div>
+</div>
+
+{% if sessions %}
+<div class="card">
+    <h2>Supervision Sessions</h2>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Duration</th>
+                    <th>Type</th>
+                    <th>Setting</th>
+                    <th>Integrity %</th>
+                    <th>Signed</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in sessions %}
+                <tr>
+                    <td>{{ s.session_date }}</td>
+                    <td>{{ s.start_time }} — {{ s.end_time }}</td>
+                    <td>{{ s.duration_minutes }} min</td>
+                    <td>{{ s.supervision_type }}</td>
+                    <td>{{ s.observation_setting }}</td>
+                    <td>{{ s.treatment_integrity_percent or '—' }}{% if s.treatment_integrity_percent %}%{% endif %}</td>
+                    <td>
+                        {% if s.supervisor_signature and s.rbt_signature %}
+                        <span class="badge badge-low">Yes</span>
+                        {% else %}
+                        <span class="badge badge-high">No</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

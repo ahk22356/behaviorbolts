@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — BehaviorBolts{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>{{ title }}</h1>
+</div>
+
+<div class="card">
+    <form method="POST">
+        {{ form.hidden_tag() }}
+
+        <h2>Session Info</h2>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>{{ form.plan_id.label.text }}</label>
+                {{ form.plan_id(class="form-control") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.session_date.label.text }}</label>
+                {{ form.session_date(class="form-control", type="date") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.start_time.label.text }}</label>
+                {{ form.start_time(class="form-control", type="time") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.end_time.label.text }}</label>
+                {{ form.end_time(class="form-control", type="time") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.duration_minutes.label.text }}</label>
+                {{ form.duration_minutes(class="form-control", type="number") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.supervision_type.label.text }}</label>
+                {{ form.supervision_type(class="form-control") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.observation_setting.label.text }}</label>
+                {{ form.observation_setting(class="form-control") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.service_code.label.text }}</label>
+                {{ form.service_code(class="form-control") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.rbt_direct_hours_this_period.label.text }}</label>
+                {{ form.rbt_direct_hours_this_period(class="form-control", type="number", step="0.5") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.treatment_integrity_percent.label.text }}</label>
+                {{ form.treatment_integrity_percent(class="form-control", type="number", step="1") }}
+            </div>
+        </div>
+
+        <h2>Observation & Feedback</h2>
+        <div class="form-group">
+            <label>{{ form.competency_areas.label.text }}</label>
+            {{ form.competency_areas(class="form-control", rows="3", placeholder="e.g. Measurement, Assessment, Skill Acquisition, Behavior Reduction") }}
+        </div>
+        <div class="form-group">
+            <label>{{ form.performance_feedback.label.text }}</label>
+            {{ form.performance_feedback(class="form-control", rows="4") }}
+        </div>
+        <div class="form-group">
+            <label>{{ form.corrective_action.label.text }}</label>
+            {{ form.corrective_action(class="form-control", rows="2") }}
+        </div>
+        <div class="form-group">
+            <label>{{ form.goals_reviewed.label.text }}</label>
+            {{ form.goals_reviewed(class="form-control", rows="2") }}
+        </div>
+        <div class="form-group">
+            <label>{{ form.next_steps.label.text }}</label>
+            {{ form.next_steps(class="form-control", rows="2") }}
+        </div>
+        <div class="form-group">
+            <label>{{ form.client_progress_notes.label.text }}</label>
+            {{ form.client_progress_notes(class="form-control", rows="3") }}
+        </div>
+
+        <h2>Signatures</h2>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>{{ form.supervisor_signature.label.text }}</label>
+                {{ form.supervisor_signature(class="form-control", placeholder="Type full name to sign") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.rbt_signature.label.text }}</label>
+                {{ form.rbt_signature(class="form-control", placeholder="Type full name to sign") }}
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Session</button>
+        <a href="{{ url_for('main.supervision_session_list') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Audit Log — BehaviorBolts{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Audit Log</h1>
+    <a href="{{ url_for('main.audit_export') }}" class="btn btn-secondary">Export CSV</a>
+</div>
+
+<form class="filter-bar" method="GET">
+    <div class="form-group">
+        <label>Table</label>
+        <select name="table">
+            <option value="">All Tables</option>
+            {% for t in ['staff', 'client', 'supervision_plan', 'supervision_session', 'client_training_session', 'parent_training_session', 'audit_log'] %}
+            <option value="{{ t }}" {% if table_filter == t %}selected{% endif %}>{{ t }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Action</label>
+        <select name="action">
+            <option value="">All Actions</option>
+            {% for a in ['CREATE', 'UPDATE', 'DELETE', 'VIEW', 'EXPORT'] %}
+            <option value="{{ a }}" {% if action_filter == a %}selected{% endif %}>{{ a }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="form-group">
+        <label>From</label>
+        <input type="date" name="date_from" value="{{ date_from }}">
+    </div>
+    <div class="form-group">
+        <label>To</label>
+        <input type="date" name="date_to" value="{{ date_to }}">
+    </div>
+    <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+</form>
+
+<div class="card">
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>User</th>
+                    <th>Action</th>
+                    <th>Table</th>
+                    <th>Record ID</th>
+                    <th>Field</th>
+                    <th>Old Value</th>
+                    <th>New Value</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for e in entries.items %}
+                <tr>
+                    <td>{{ e.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                    <td>{{ e.user_name }}</td>
+                    <td><span class="badge badge-active">{{ e.action }}</span></td>
+                    <td>{{ e.table_name }}</td>
+                    <td style="font-family: monospace; font-size: 0.75rem;">{{ e.record_id[:8] }}...</td>
+                    <td>{{ e.field_changed or '—' }}</td>
+                    <td>{{ e.old_value or '—' }}</td>
+                    <td>{{ e.new_value or '—' }}</td>
+                    <td>{{ e.description or '—' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if entries.pages > 1 %}
+    <div class="pagination">
+        {% if entries.has_prev %}
+        <a href="?page={{ entries.prev_num }}&table={{ table_filter }}&action={{ action_filter }}&date_from={{ date_from }}&date_to={{ date_to }}">Prev</a>
+        {% endif %}
+        {% for p in entries.iter_pages() %}
+            {% if p %}
+                <a href="?page={{ p }}&table={{ table_filter }}&action={{ action_filter }}&date_from={{ date_from }}&date_to={{ date_to }}" class="{% if p == entries.page %}active{% endif %}">{{ p }}</a>
+            {% else %}
+                <span>...</span>
+            {% endif %}
+        {% endfor %}
+        {% if entries.has_next %}
+        <a href="?page={{ entries.next_num }}&table={{ table_filter }}&action={{ action_filter }}&date_from={{ date_from }}&date_to={{ date_to }}">Next</a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

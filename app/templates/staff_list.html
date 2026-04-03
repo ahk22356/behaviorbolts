@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Staff — BehaviorBolts{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Staff Members</h1>
+    <a href="{{ url_for('main.staff_new') }}" class="btn btn-primary">Add Staff</a>
+</div>
+
+<div class="card">
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Credential</th>
+                    <th>Credential #</th>
+                    <th>Expiry</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in staff %}
+                <tr>
+                    <td>{{ s.full_name() }}</td>
+                    <td><span class="badge badge-active">{{ s.credential }}</span></td>
+                    <td>{{ s.credential_number }}</td>
+                    <td>{{ s.credential_expiry }}</td>
+                    <td>{{ s.email }}</td>
+                    <td>
+                        {% if s.is_active %}
+                        <span class="badge badge-low">Active</span>
+                        {% else %}
+                        <span class="badge badge-expired">Inactive</span>
+                        {% endif %}
+                    </td>
+                    <td><a href="{{ url_for('main.staff_edit', staff_id=s.id) }}" class="btn btn-secondary btn-sm">Edit</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

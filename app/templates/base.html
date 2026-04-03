@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}BehaviorBolts{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="{{ url_for('main.dashboard') }}">BehaviorBolts</a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('main.dashboard') }}">Dashboard</a></li>
+            <li class="dropdown">
+                <a href="#">Manage</a>
+                <ul class="dropdown-menu">
+                    <li><a href="{{ url_for('main.staff_list') }}">Staff</a></li>
+                    <li><a href="{{ url_for('main.client_list') }}">Clients</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#">Supervision</a>
+                <ul class="dropdown-menu">
+                    <li><a href="{{ url_for('main.supervision_plan_list') }}">Plans</a></li>
+                    <li><a href="{{ url_for('main.supervision_session_list') }}">Sessions</a></li>
+                </ul>
+            </li>
+            <li><a href="{{ url_for('main.client_training_list') }}">Client Training</a></li>
+            <li><a href="{{ url_for('main.parent_training_list') }}">Parent Training</a></li>
+            <li class="dropdown">
+                <a href="#">Audit</a>
+                <ul class="dropdown-menu">
+                    <li><a href="{{ url_for('main.audit_log') }}">Audit Log</a></li>
+                    <li><a href="{{ url_for('main.compliance_report') }}">Compliance Report</a></li>
+                    <li><a href="{{ url_for('main.audit_export') }}">Export Audit CSV</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-messages">
+            {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>BehaviorBolts &mdash; RBT Supervision &amp; OIG Audit Compliance Tool</p>
+    </footer>
+</body>
+</html>

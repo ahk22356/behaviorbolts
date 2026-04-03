@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — BehaviorBolts{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>{{ title }}</h1>
+</div>
+
+<div class="card">
+    <form method="POST">
+        {{ form.hidden_tag() }}
+
+        <h2>Session Info</h2>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>{{ form.client_id.label.text }}</label>
+                {{ form.client_id(class="form-control") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.provider_id.label.text }}</label>
+                {{ form.provider_id(class="form-control") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.supervisor_id.label.text }}</label>
+                {{ form.supervisor_id(class="form-control") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.session_date.label.text }}</label>
+                {{ form.session_date(class="form-control", type="date") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.start_time.label.text }}</label>
+                {{ form.start_time(class="form-control", type="time") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.end_time.label.text }}</label>
+                {{ form.end_time(class="form-control", type="time") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.duration_minutes.label.text }}</label>
+                {{ form.duration_minutes(class="form-control", type="number") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.service_code.label.text }}</label>
+                {{ form.service_code(class="form-control") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.units_billed.label.text }}</label>
+                {{ form.units_billed(class="form-control", type="number") }}
+            </div>
+            <div class="form-group">
+                <label>{{ form.place_of_service.label.text }}</label>
+                {{ form.place_of_service(class="form-control") }}
+            </div>
+        </div>
+
+        <h2>Clinical Documentation</h2>
+        <div class="form-group">
+            <label>{{ form.treatment_goals_addressed.label.text }}</label>
+            {{ form.treatment_goals_addressed(class="form-control", rows="3") }}
+        </div>
+        <div class="form-group">
+            <label>{{ form.interventions_used.label.text }}</label>
+            {{ form.interventions_used(class="form-control", rows="3") }}
+        </div>
+        <div class="form-group">
+            <label>{{ form.behavior_data_summary.label.text }}</label>
+            {{ form.behavior_data_summary(class="form-control", rows="3", placeholder="Trial data, frequency counts, duration recording, etc.") }}
+        </div>
+        <div class="form-group">
+            <label>{{ form.client_response.label.text }}</label>
+            {{ form.client_response(class="form-control", rows="3") }}
+        </div>
+        <div class="form-group">
+            <label>{{ form.progress_toward_goals.label.text }}</label>
+            {{ form.progress_toward_goals(class="form-control") }}
+        </div>
+        <div class="form-group">
+            <label>{{ form.maladaptive_behaviors.label.text }}</label>
+            {{ form.maladaptive_behaviors(class="form-control", rows="2") }}
+        </div>
+        <div class="form-group">
+            <label>{{ form.reinforcers_used.label.text }}</label>
+            {{ form.reinforcers_used(class="form-control", rows="2") }}
+        </div>
+        <div class="form-group">
+            <label>{{ form.modifications_made.label.text }}</label>
+            {{ form.modifications_made(class="form-control", rows="2") }}
+        </div>
+        <div class="form-group">
+            <label>{{ form.next_session_plan.label.text }}</label>
+            {{ form.next_session_plan(class="form-control", rows="2") }}
+        </div>
+
+        <h2>Signature</h2>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>{{ form.provider_signature.label.text }}</label>
+                {{ form.provider_signature(class="form-control", placeholder="Type full name to sign") }}
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Session</button>
+        <a href="{{ url_for('main.client_training_list') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

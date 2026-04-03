@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}OIG Compliance Report — BehaviorBolts{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>OIG Compliance Report</h1>
+    <a href="{{ url_for('main.audit_export') }}" class="btn btn-secondary">Export Audit CSV</a>
+</div>
+
+{% if not issues %}
+<div class="card" style="text-align: center; padding: 3rem;">
+    <h2 style="color: var(--success);">All Clear</h2>
+    <p>No compliance issues detected. All records meet OIG audit requirements.</p>
+</div>
+{% else %}
+<div class="card">
+    <p style="margin-bottom: 1rem; color: var(--gray-600);">
+        Found <strong>{{ issues|length }}</strong> compliance issue(s) that may be flagged in an OIG audit.
+    </p>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Severity</th>
+                    <th>Category</th>
+                    <th>Issue</th>
+                    <th>Recommendation</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for issue in issues %}
+                <tr>
+                    <td><span class="badge badge-{{ issue.severity }}">{{ issue.severity }}</span></td>
+                    <td>{{ issue.category }}</td>
+                    <td>{{ issue.detail }}</td>
+                    <td>{{ issue.recommendation }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+<div class="card">
+    <h2>OIG Audit Checklist</h2>
+    <p style="color: var(--gray-600); margin-bottom: 1rem;">Key areas the Office of Inspector General reviews for ABA services:</p>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr><th>Area</th><th>Requirement</th><th>Where to Check</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>RBT Supervision</td>
+                    <td>Minimum 5% of RBT direct hours supervised by BCBA; documented plan with signatures</td>
+                    <td><a href="{{ url_for('main.supervision_plan_list') }}">Supervision Plans</a></td>
+                </tr>
+                <tr>
+                    <td>Direct Observation</td>
+                    <td>Supervisor must directly observe RBT with client; document feedback and competency areas</td>
+                    <td><a href="{{ url_for('main.supervision_session_list') }}">Supervision Sessions</a></td>
+                </tr>
+                <tr>
+                    <td>Session Documentation</td>
+                    <td>Every billed session must have: date, time, duration, goals addressed, data collected, provider signature</td>
+                    <td><a href="{{ url_for('main.client_training_list') }}">Client Sessions</a></td>
+                </tr>
+                <tr>
+                    <td>Medical Necessity</td>
+                    <td>Treatment goals must align with diagnosis; progress/regression must be documented</td>
+                    <td><a href="{{ url_for('main.client_training_list') }}">Client Sessions</a></td>
+                </tr>
+                <tr>
+                    <td>Parent Training</td>
+                    <td>Specific skills taught, caregiver demonstration of competency, connection to treatment plan</td>
+                    <td><a href="{{ url_for('main.parent_training_list') }}">Parent Training</a></td>
+                </tr>
+                <tr>
+                    <td>Authorization</td>
+                    <td>Billed hours must not exceed authorized hours; valid authorization on file</td>
+                    <td><a href="{{ url_for('main.client_list') }}">Clients</a></td>
+                </tr>
+                <tr>
+                    <td>Credentials</td>
+                    <td>All providers must have current, valid credentials (RBT, BCBA, etc.)</td>
+                    <td><a href="{{ url_for('main.staff_list') }}">Staff</a></td>
+                </tr>
+                <tr>
+                    <td>Audit Trail</td>
+                    <td>All record changes must be logged with who, what, when, and before/after values</td>
+                    <td><a href="{{ url_for('main.audit_log') }}">Audit Log</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
